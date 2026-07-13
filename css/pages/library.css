@@ -1,0 +1,26 @@
+.library-head {
+  padding-top: var(--sp-7);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+}
+
+.library-tabs {
+  display: flex;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+  margin: var(--sp-5) 0 var(--sp-6);
+}
+
+.history-chip-row {
+  display: flex;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+
+.history-chip-row .chip button {
+  margin-left: 4px;
+  color: var(--text-faint);
+}

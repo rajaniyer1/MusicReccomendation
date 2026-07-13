@@ -1,0 +1,69 @@
+:root {
+  /* ---- Ground ---- */
+  --bg: #07070a;
+  --bg-elev-1: #0c0c12;
+  --bg-elev-2: #121218;
+  --bg-soft: #16161e;
+
+  /* ---- Text ---- */
+  --text: #f6f5f8;
+  --text-dim: rgba(246, 245, 248, 0.66);
+  --text-faint: rgba(246, 245, 248, 0.4);
+  --text-ghost: rgba(246, 245, 248, 0.2);
+
+  /* ---- Accent (overridden per-page by extracted artwork color) ---- */
+  --accent-rgb: 149, 110, 235;
+  --accent: rgb(var(--accent-rgb));
+  --accent-soft: rgba(var(--accent-rgb), 0.16);
+  --accent-line: rgba(var(--accent-rgb), 0.35);
+
+  /* secondary fixed hues used for mood/tag chips */
+  --hue-rose: 340, 82%, 62%;
+  --hue-amber: 38, 92%, 60%;
+  --hue-teal: 174, 62%, 52%;
+  --hue-blue: 210, 90%, 64%;
+
+  /* ---- Glass ---- */
+  --glass-bg: rgba(255, 255, 255, 0.045);
+  --glass-bg-strong: rgba(255, 255, 255, 0.075);
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --glass-blur: blur(20px);
+
+  /* ---- Radii ---- */
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+  --r-pill: 999px;
+
+  /* ---- Space ---- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+
+  /* ---- Type ---- */
+  --font-display: 'Fraunces', 'Georgia', serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 180ms;
+  --dur-med: 380ms;
+  --dur-slow: 700ms;
+
+  /* ---- Elevation ---- */
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 12px 40px rgba(0, 0, 0, 0.38);
+  --shadow-lg: 0 24px 80px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 60px rgba(var(--accent-rgb), 0.25);
+
+  --nav-h: 76px;
+  --container-w: 1320px;
+}

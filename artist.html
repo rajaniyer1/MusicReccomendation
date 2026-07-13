@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Artist — RJMusic</title>
+<meta name="description" content="Explore an artist's world on RJMusic — story, discography, and connections." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23956EEB'/%3E%3Cstop offset='1' stop-color='%23FF8FB1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://itunes.apple.com" />
+<link rel="preconnect" href="https://ws.audioscrobbler.com" />
+<link rel="dns-prefetch" href="https://musicbrainz.org" />
+<link rel="dns-prefetch" href="https://en.wikipedia.org" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/variables.css" />
+<link rel="stylesheet" href="css/base.css" />
+<link rel="stylesheet" href="css/layout.css" />
+<link rel="stylesheet" href="css/components.css" />
+<link rel="stylesheet" href="css/animations.css" />
+<link rel="stylesheet" href="css/pages/artist.css" />
+<!-- Discography clicks lead straight to an album page — preload its module graph. -->
+<link rel="modulepreload" href="js/pages/album.js" />
+</head>
+<body data-page="artist">
+<header id="site-nav" class="nav"></header>
+
+<main id="artistMain">
+  <section class="artist-hero" id="artistHero">
+    <div class="artist-hero__bg" id="artistHeroBg">
+      <div class="artist-hero__bg-collage" id="artistCollage"></div>
+      <img class="artist-hero__bg-photo" id="artistHeroPhoto" alt="" hidden />
+      <div class="artist-hero__scrim"></div>
+    </div>
+    <div class="container artist-hero__inner">
+      <div class="artist-hero__identity">
+        <div class="artist-hero__avatar skeleton skeleton--circle" id="artistPortrait"></div>
+        <div>
+          <p class="eyebrow" id="artistEyebrow">Artist</p>
+          <h1 class="display-1 artist-hero__name" id="artistName">Loading…</h1>
+        </div>
+      </div>
+      <div class="artist-hero__genres" id="artistGenres"></div>
+      <div class="artist-hero__actions">
+        <button class="btn btn--primary" id="favoriteArtistBtn">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+          <span>Save artist</span>
+        </button>
+        <a class="btn btn--ghost" id="shuffleTopSongsBtn" href="#top-songs">Play top songs</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section section--tight state-panel" id="emptyDataNotice" hidden>
+      <h3 class="display-3">Limited catalog data</h3>
+      <p class="text-faint">
+        We couldn't find much beyond the basics for this artist right now — the API may be
+        rate-limited or their catalog may be sparse. Try again shortly, or explore someone else.
+      </p>
+      <a href="search.html" class="btn btn--primary" style="margin-top:16px">Search RJMusic</a>
+    </section>
+
+    <section class="section section--tight" id="statsSection" hidden></section>
+
+    <section class="section section--tight" id="bioSection" hidden></section>
+
+    <section class="section" id="topSongsSection" hidden>
+      <div class="section__head">
+        <div class="section__title">
+          <h2 class="display-3" id="top-songs">Top songs</h2>
+        </div>
+      </div>
+      <div class="results-list glass" id="topSongsList" style="padding:8px"></div>
+    </section>
+
+    <section class="section" id="albumsSection" hidden>
+      <div class="section__head">
+        <div class="section__title">
+          <h2 class="display-3">Discography</h2>
+        </div>
+      </div>
+      <div class="discog-tabs" id="discogTabs">
+        <button class="chip is-active" data-filter="all">All</button>
+        <button class="chip" data-filter="album">Albums</button>
+        <button class="chip" data-filter="single">Singles</button>
+      </div>
+      <div class="grid grid--albums" id="albumsGrid"></div>
+    </section>
+
+    <section class="section" id="storySection" hidden>
+      <div class="section__head">
+        <div class="section__title">
+          <h2 class="display-3">The Artist Story</h2>
+          <p class="text-faint" id="storySubtitle">A timeline built from real release history and biography.</p>
+        </div>
+      </div>
+      <div id="timelineMount"></div>
+    </section>
+
+    <section class="section section--tight" id="influencesSection" hidden></section>
+
+    <section class="section" id="collabSection" hidden>
+      <div class="section__head">
+        <div class="section__title">
+          <h2 class="display-3">Collaborators</h2>
+          <p class="text-faint">Artists who appear on their tracks.</p>
+        </div>
+      </div>
+      <div class="collab-grid" id="collabGrid"></div>
+    </section>
+
+    <section class="section" id="similarSection" hidden></section>
+
+    <section class="section" id="fansAlsoSection" hidden></section>
+
+    <section class="section section--tight" id="sameGenreSection" hidden></section>
+
+    <section class="section section--tight" id="hiddenGemsSection" hidden></section>
+  </div>
+</main>
+
+<footer id="site-footer" class="footer"></footer>
+
+<script type="module" src="js/pages/artist.js"></script>
+</body>
+</html>

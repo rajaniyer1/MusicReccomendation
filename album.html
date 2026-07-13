@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Album — RJMusic</title>
+<meta name="description" content="Explore an album on RJMusic — tracklist, story and previews." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23956EEB'/%3E%3Cstop offset='1' stop-color='%23FF8FB1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://itunes.apple.com" />
+<link rel="preconnect" href="https://ws.audioscrobbler.com" />
+<link rel="dns-prefetch" href="https://musicbrainz.org" />
+<link rel="dns-prefetch" href="https://en.wikipedia.org" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/variables.css" />
+<link rel="stylesheet" href="css/base.css" />
+<link rel="stylesheet" href="css/layout.css" />
+<link rel="stylesheet" href="css/components.css" />
+<link rel="stylesheet" href="css/animations.css" />
+<link rel="stylesheet" href="css/pages/album.css" />
+<!-- "View artist profile" and other-album links both lead here or to artist.html — preload both. -->
+<link rel="modulepreload" href="js/pages/artist.js" />
+</head>
+<body data-page="album">
+<header id="site-nav" class="nav"></header>
+
+<main id="albumMain">
+  <section class="album-hero">
+    <div class="album-hero__bg" id="albumHeroBg"></div>
+    <div class="container album-hero__inner">
+      <div class="album-hero__art skeleton" id="albumArt"></div>
+      <div class="album-hero__body">
+        <p class="eyebrow album-hero__type" id="albumType">Album</p>
+        <h1 class="display-1" id="albumName">Loading…</h1>
+        <a class="album-hero__artist" id="albumArtistLink" href="#">
+          <span id="albumArtistName"></span>
+        </a>
+        <div class="album-hero__meta" id="albumMeta"></div>
+        <div class="album-hero__actions">
+          <button class="btn btn--primary" id="playAlbumBtn">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5v15l13-7.5-13-7.5Z"/></svg>
+            <span>Play preview</span>
+          </button>
+          <button class="btn btn--icon" id="favoriteAlbumBtn" aria-label="Save album">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="album-layout">
+      <aside class="album-sidebar" id="albumSidebar">
+        <div class="album-card-info glass" id="albumDetailsCard">
+          <h3 class="album-card-info__title">Album Details</h3>
+          <div class="album-card-info__body" id="albumDetailsBody"></div>
+        </div>
+        <div class="album-card-info glass" id="artistInfoCard">
+          <h3 class="album-card-info__title">Artist Information</h3>
+          <div class="album-card-info__body" id="artistInfoBody"></div>
+        </div>
+        <div class="album-card-info glass" id="similarAlbumsCard">
+          <h3 class="album-card-info__title">Similar Albums</h3>
+          <div class="album-card-info__body album-card-info__body--scroll" id="similarAlbumsBody"></div>
+        </div>
+        <div class="album-card-info glass" id="youMayAlsoLikeCard">
+          <h3 class="album-card-info__title">You May Also Like</h3>
+          <div class="album-card-info__body album-card-info__body--scroll" id="youMayAlsoLikeBody"></div>
+        </div>
+      </aside>
+
+      <section class="album-tracklist-panel" id="tracklistSection">
+        <div class="section__head">
+          <div class="section__title">
+            <h2 class="display-3">Tracklist</h2>
+          </div>
+        </div>
+        <div class="results-list glass" id="tracklist" style="padding:8px"></div>
+      </section>
+    </div>
+
+    <section class="section" id="continueListeningSection" hidden>
+      <div class="section__head">
+        <div class="section__title">
+          <h2 class="display-3">Continue Listening</h2>
+          <p class="text-faint" id="continueListeningSubtitle"></p>
+        </div>
+      </div>
+      <div class="rail" id="continueListeningRail"></div>
+    </section>
+  </div>
+</main>
+
+<footer id="site-footer" class="footer"></footer>
+
+<script type="module" src="js/pages/album.js"></script>
+</body>
+</html>

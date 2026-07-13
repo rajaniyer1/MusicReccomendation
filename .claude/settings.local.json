@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p /Users/rajaniyer/Desktop/RJMusic/css/pages /Users/rajaniyer/Desktop/RJMusic/js/api /Users/rajaniyer/Desktop/RJMusic/js/core /Users/rajaniyer/Desktop/RJMusic/js/components /Users/rajaniyer/Desktop/RJMusic/js/pages /Users/rajaniyer/Desktop/RJMusic/js/data /Users/rajaniyer/Desktop/RJMusic/assets/icons)",
+      "Bash(python3 -m http.server 8765)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:8765/index.html)",
+      "Bash(jobs -l)",
+      "Bash(curl -s http://localhost:8765/index.html)"
+    ],
+    "additionalDirectories": [
+      "/Users/rajaniyer/Desktop/RJMusic/css"
+    ]
+  }
+}

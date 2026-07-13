@@ -1,0 +1,130 @@
+.identity-head {
+  padding-top: var(--sp-7);
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.identity-picker {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.identity-picker .searchbar {
+  margin-bottom: var(--sp-4);
+}
+
+.identity-selected {
+  display: flex;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+  min-height: 44px;
+  margin-bottom: var(--sp-5);
+}
+
+.identity-selected-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px 6px 6px;
+  border-radius: var(--r-pill);
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.identity-selected-chip img {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.identity-selected-chip button {
+  color: var(--text-faint);
+  display: flex;
+}
+
+.identity-picker__actions {
+  text-align: center;
+}
+
+.identity-picker__hint {
+  font-size: 0.82rem;
+  color: var(--text-faint);
+  margin-top: var(--sp-3);
+}
+
+/* ---------------- Result ---------------- */
+
+.identity-result {
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.identity-card {
+  padding: var(--sp-8) var(--sp-7);
+  text-align: center;
+  border-radius: var(--r-xl);
+  position: relative;
+  overflow: hidden;
+}
+
+.identity-card__archetype {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  margin-top: var(--sp-2);
+}
+
+.identity-card__desc {
+  max-width: 480px;
+  margin: var(--sp-3) auto 0;
+}
+
+.identity-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--sp-5);
+  margin-top: var(--sp-7);
+}
+
+.identity-metric {
+  padding: var(--sp-5);
+}
+
+.identity-metric__label {
+  font-size: 0.78rem;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: var(--sp-3);
+}
+
+.energy-meter {
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.energy-meter__fill {
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: linear-gradient(90deg, #6fb3c2, rgb(var(--accent-rgb)), #ff8fb1);
+}
+
+.identity-genre-chips,
+.identity-mood-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.identity-actions {
+  display: flex;
+  gap: var(--sp-3);
+  justify-content: center;
+  margin-top: var(--sp-6);
+  flex-wrap: wrap;
+}

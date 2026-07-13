@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Search — RJMusic</title>
+<meta name="description" content="Search RJMusic for artists, albums and songs." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23956EEB'/%3E%3Cstop offset='1' stop-color='%23FF8FB1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://itunes.apple.com" />
+<link rel="preconnect" href="https://ws.audioscrobbler.com" />
+<link rel="dns-prefetch" href="https://musicbrainz.org" />
+<link rel="dns-prefetch" href="https://en.wikipedia.org" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/variables.css" />
+<link rel="stylesheet" href="css/base.css" />
+<link rel="stylesheet" href="css/layout.css" />
+<link rel="stylesheet" href="css/components.css" />
+<link rel="stylesheet" href="css/animations.css" />
+<link rel="stylesheet" href="css/pages/search.css" />
+<!-- Picking a search result always leads to Discovery, and often from there to the full
+     artist profile — preloading both module graphs now avoids a cold fetch on click. -->
+<link rel="modulepreload" href="js/pages/discovery.js" />
+<link rel="modulepreload" href="js/pages/artist.js" />
+</head>
+<body data-page="search">
+<header id="site-nav" class="nav"></header>
+
+<main>
+  <div class="container">
+    <section class="section--tight search-head">
+      <h1 class="display-2">Search</h1>
+      <form class="searchbar search-head__bar" id="searchForm" role="search">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="search" id="searchInput" placeholder="Search artists, albums, or songs…" autocomplete="off" aria-label="Search" />
+        <button type="button" class="searchbar__clear" id="searchClear" aria-label="Clear search">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+        <div class="search-suggest" id="searchSuggest"></div>
+      </form>
+
+      <div class="tabs" id="searchTabs">
+        <button class="tab is-active" data-tab="all">All</button>
+        <button class="tab" data-tab="artist">Artists</button>
+        <button class="tab" data-tab="album">Albums</button>
+        <button class="tab" data-tab="song">Songs</button>
+      </div>
+    </section>
+
+    <section id="searchResults" class="section section--tight"></section>
+  </div>
+</main>
+
+<footer id="site-footer" class="footer"></footer>
+
+<script type="module" src="js/pages/search.js"></script>
+</body>
+</html>

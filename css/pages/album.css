@@ -1,0 +1,435 @@
+.album-hero {
+  position: relative;
+  padding-top: calc(var(--nav-h) + var(--sp-7));
+  padding-bottom: var(--sp-7);
+  overflow: hidden;
+}
+
+.album-hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-size: cover;
+  background-position: center;
+  filter: blur(60px) saturate(1.4) brightness(0.5);
+  transform: scale(1.2);
+  opacity: 0.8;
+}
+
+.album-hero__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 7, 10, 0.2), var(--bg) 92%);
+}
+
+.album-hero__inner {
+  display: flex;
+  gap: var(--sp-7);
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.album-hero__art {
+  width: 260px;
+  height: 260px;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  flex-shrink: 0;
+  background: var(--bg-soft);
+}
+
+.album-hero__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.album-hero__body {
+  flex: 1;
+  min-width: 260px;
+}
+
+.album-hero__type {
+  margin-bottom: var(--sp-2);
+}
+
+.album-hero__artist {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: var(--sp-3);
+  font-weight: 600;
+  color: var(--text-dim);
+}
+
+.album-hero__meta {
+  display: flex;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+  margin-top: var(--sp-3);
+  color: var(--text-faint);
+  font-size: 0.86rem;
+}
+
+.album-hero__meta span::after {
+  content: '·';
+  margin-left: var(--sp-3);
+  color: var(--text-ghost);
+}
+
+.album-hero__meta span:last-child::after {
+  content: '';
+}
+
+.album-hero__actions {
+  display: flex;
+  gap: var(--sp-3);
+  margin-top: var(--sp-5);
+  flex-wrap: wrap;
+}
+
+.album-desc {
+  max-width: 760px;
+  color: var(--text-dim);
+  line-height: 1.75;
+}
+
+/* ---------------- Body layout: sidebar (left) + tracklist (primary, right) ---------------- */
+
+.album-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 320px) 1fr;
+  gap: var(--sp-6);
+  align-items: start;
+  margin-top: var(--sp-2);
+}
+
+.album-tracklist-panel {
+  min-width: 0;
+}
+
+.album-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+  position: sticky;
+  top: calc(var(--nav-h) + var(--sp-4));
+}
+
+.album-card-info {
+  padding: var(--sp-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--dur-med) var(--ease-out), transform var(--dur-med) var(--ease-out);
+}
+
+.album-card-info:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.album-card-info__title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.album-card-info__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.album-card-info__empty {
+  font-size: 0.82rem;
+  color: var(--text-faint);
+}
+
+.album-card-info__fact {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--sp-3);
+  font-size: 0.82rem;
+}
+
+.album-card-info__fact-label {
+  color: var(--text-faint);
+}
+
+.album-card-info__fact-value {
+  color: var(--text-dim);
+  font-weight: 500;
+  text-align: right;
+}
+
+.album-card-info__desc {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  line-height: 1.6;
+  margin-top: var(--sp-1);
+}
+
+/* Artist Information card: photo + quick facts side by side, bio and profile link below. */
+.album-card-info__artist {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.album-card-info__artist-photo {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--bg-soft);
+  box-shadow: var(--shadow-sm);
+}
+
+.album-card-info__artist-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.album-card-info__artist-facts {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.album-card-info__artist-facts strong {
+  font-size: 0.94rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.album-card-info__artist-facts span {
+  font-size: 0.76rem;
+  color: var(--text-faint);
+}
+
+.album-card-info__bio {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--text-dim);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Similar Albums / You May Also Like: a compact horizontal-scroll row within the sidebar
+   card, reusing the app's existing rail/scroll-snap mechanics at a smaller tile size. */
+.album-card-info__body--scroll {
+  flex-direction: row;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  gap: var(--sp-3);
+  padding-bottom: var(--sp-2);
+  margin-bottom: calc(var(--sp-2) * -1);
+  scrollbar-width: thin;
+}
+
+.album-card-info__tile {
+  flex: 0 0 auto;
+  width: 76px;
+  scroll-snap-align: start;
+  text-decoration: none;
+  color: inherit;
+  text-align: center;
+}
+
+.album-card-info__tile-art {
+  width: 76px;
+  height: 76px;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--bg-soft);
+  transition: transform var(--dur-med) var(--ease-out);
+}
+
+.album-card-info__tile-art.is-round {
+  border-radius: 50%;
+}
+
+.album-card-info__tile-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.album-card-info__tile:hover .album-card-info__tile-art {
+  transform: scale(1.05);
+}
+
+.album-card-info__tile strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* A collaboration credit ("PARTYNEXTDOOR & Drake") is the longest text this 76px-wide
+   tile ever has to show — without truncation it wraps to a second line, making this tile
+   taller than its row neighbors and pushing the card's height out of alignment. */
+.album-card-info__tile-subtitle {
+  display: block;
+  font-size: 0.68rem;
+  color: var(--text-faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.album-card-info__link {
+  margin-top: auto;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgb(var(--accent-rgb));
+}
+
+/* ---------------- Tracklist polish (scoped to the album page only) ---------------- */
+
+.album-tracklist-panel #tracklist.results-list {
+  padding: var(--sp-3);
+}
+
+.album-tracklist-panel .track-row {
+  padding: var(--sp-3) var(--sp-4);
+  margin-bottom: 2px;
+}
+
+.album-tracklist-panel .track-row:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.album-tracklist-panel .track-row__duration {
+  font-variant-numeric: tabular-nums;
+  min-width: 42px;
+  text-align: right;
+}
+
+/* ---------------- Continue Listening (song carousel, below the layout) ---------------- */
+
+.song-tile {
+  display: block;
+  width: 168px;
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  cursor: pointer;
+}
+
+.song-tile__art {
+  position: relative;
+  width: 168px;
+  height: 168px;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--bg-soft);
+  transition: box-shadow var(--dur-med) var(--ease-out);
+}
+
+.song-tile:hover .song-tile__art {
+  box-shadow: var(--shadow-lg);
+}
+
+.song-tile__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.song-tile:hover .song-tile__art img {
+  transform: scale(1.06);
+}
+
+.song-tile__play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.song-tile:hover .song-tile__play,
+.song-tile.is-playing .song-tile__play {
+  opacity: 1;
+}
+
+.song-tile__title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: var(--sp-3);
+  font-weight: 600;
+  font-size: 0.94rem;
+  min-width: 0;
+}
+
+.song-tile__title-text {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.song-tile__subtitle {
+  font-size: 0.8rem;
+  color: var(--text-faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------------- Responsive ---------------- */
+
+/* Tablet: keep the two-column layout, just narrow the sidebar. */
+@media (max-width: 1080px) {
+  .album-layout {
+    grid-template-columns: minmax(220px, 260px) 1fr;
+    gap: var(--sp-5);
+  }
+
+  .album-card-info__tile,
+  .album-card-info__tile-art {
+    width: 64px;
+  }
+
+  .album-card-info__tile-art {
+    height: 64px;
+  }
+}
+
+/* Mobile: stack — tracklist first (the primary focus), sidebar cards below it. */
+@media (max-width: 720px) {
+  .album-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .album-sidebar {
+    position: static;
+    order: 2;
+  }
+
+  .album-tracklist-panel {
+    order: 1;
+  }
+}

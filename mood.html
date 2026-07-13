@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Moods — RJMusic</title>
+<meta name="description" content="Browse music by mood on RJMusic — Night Drive, Late Night, Focus, Heartbreak and more." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23956EEB'/%3E%3Cstop offset='1' stop-color='%23FF8FB1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://itunes.apple.com" />
+<link rel="preconnect" href="https://ws.audioscrobbler.com" />
+<link rel="dns-prefetch" href="https://musicbrainz.org" />
+<link rel="dns-prefetch" href="https://en.wikipedia.org" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/variables.css" />
+<link rel="stylesheet" href="css/base.css" />
+<link rel="stylesheet" href="css/layout.css" />
+<link rel="stylesheet" href="css/components.css" />
+<link rel="stylesheet" href="css/animations.css" />
+<link rel="stylesheet" href="css/pages/mood.css" />
+<!-- Every artist card on a mood page leads to the full profile — preload its module graph. -->
+<link rel="modulepreload" href="js/pages/artist.js" />
+</head>
+<body data-page="mood">
+<header id="site-nav" class="nav"></header>
+
+<main id="moodMain">
+  <div class="container">
+    <section class="section mood-page-head" id="moodPageHead">
+      <p class="eyebrow">Browse by mood</p>
+      <h1 class="display-1">Every collection is a feeling.</h1>
+      <p class="body-lg" style="margin-top:14px">
+        Pick the moment you're in, and let RJMusic build the soundtrack for it.
+      </p>
+    </section>
+
+    <section class="section section--tight" id="moodGridSection">
+      <div class="mood-big-grid" id="moodBigGrid"></div>
+    </section>
+  </div>
+</main>
+
+<footer id="site-footer" class="footer"></footer>
+
+<script type="module" src="js/pages/mood.js"></script>
+</body>
+</html>

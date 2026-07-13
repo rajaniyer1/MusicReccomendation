@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm ls *)",
+      "Read(//Applications/**)",
+      "Bash(xargs kill)"
+    ]
+  }
+}
